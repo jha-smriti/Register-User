@@ -1,0 +1,35 @@
+version: "3.8"
+services:
+  user-management-app:
+    image: user-management-system:1.0.0
+    ports:
+      - "8080:8080"
+    networks:
+      - user-management-network
+    depends_on:
+      - user-database
+    environment:
+      WAIT_HOSTS: user-database:3306
+      WAIT_HOSTS_TIMEOUT: 300
+      SPRING_DATASOURCE_URL: jdbc:mysql://user-database:3306/usermanagement?useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: password123
+
+  user-database:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    networks:
+      - user-management-network
+    environment:
+      - MYSQL_ROOT_PASSWORD=password123
+      - MYSQL_DATABASE=usermanagement
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+networks:
+  user-management-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
