@@ -46,7 +46,7 @@ A comprehensive Spring Boot application for managing user registration and authe
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/jha-smriti/Register-User.git
    cd user-management-system
    ```
 
@@ -95,7 +95,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Author
 
-**Your Name** - *Initial work* - [Your GitHub](https://github.com/yourusername)
+**Smriti Jha** - *Initial work* - [GitHub Profile](https://github.com/jha-smriti)
 
 ## Acknowledgments
 
